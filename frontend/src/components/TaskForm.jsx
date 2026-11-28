@@ -19,11 +19,13 @@ export function TaskForm({ onSave, busy, task, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="task-form" onSubmit={submit}>
       <label>Task <input name="title" defaultValue={task?.title} maxLength={200} required /></label>
       <label>Due <input name="due" type="datetime-local" defaultValue={task ? localDateTime(task.due_at) : ''} required /></label>
-      <button disabled={busy}>{task ? 'Save changes' : 'Add task'}</button>
-      {task && <button type="button" disabled={busy} onClick={onCancel}>Cancel</button>}
+      <div className="task-actions">
+        <button className="button-primary" disabled={busy}>{task ? 'Save changes' : 'Add task'}</button>
+        {task && <button type="button" disabled={busy} onClick={onCancel}>Cancel</button>}
+      </div>
     </form>
   );
 }
