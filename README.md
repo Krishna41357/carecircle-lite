@@ -35,4 +35,4 @@ With the backend dependencies and pytest installed, run `python -m pytest` from 
 
 ## AI use
 
-Codex helped interpret the brief, implement the FastAPI and PostgreSQL task workflow, build and style the React dashboard, integrate Groq streaming, write and run tests, and prepare the README and screenshot. In the running app, Groq generates the assistant’s replies from the supplied care-task snapshot.
+Codex helped me implement my decisions, ideas and technical design after I gave it the exact system design. This included building the FastAPI and PostgreSQL task workflow, developing and styling the React dashboard, integrating Groq streaming, writing and running tests, and preparing the README and screenshot. In the running app, Groq generates the assistant's replies from the supplied care-task snapshot.
