@@ -6,6 +6,11 @@ A small web app for one family to coordinate care tasks for a parent.
 
 The dashboard takes its teal and mint palette and serif headings from [Kedara’s public website](https://kedara.care/). The Today screen keeps task groups and the assistant side by side on desktop and stacks them on phones. The assistant offers suggested questions and streams answers with controls to stop or retry.
 
+### Mobile views
+
+<img src="docs/carecircle-mobile-today.jpg" alt="Mobile Today screen with the task summary and add-task form" width="300">
+<img src="docs/carecircle-mobile-assistant.jpg" alt="Mobile assistant with a live answer and suggested questions" width="300">
+
 ## Run locally
 
 To enable the assistant, set `GROQ_API_KEY` in the root `.env` file. Git ignores this file. Set `GROQ_MODEL` to override the default `openai/gpt-oss-20b`.
