@@ -2,6 +2,10 @@
 
 A small web app for one family to coordinate care tasks for a parent.
 
+![CareCircle Lite dashboard with grouped tasks and a live assistant answer using demo data](docs/carecircle-today.jpg)
+
+The dashboard takes its teal and mint palette and serif headings from [Kedara’s public website](https://kedara.care/). The Today screen keeps task groups and the assistant side by side on desktop and stacks them on phones. The assistant offers suggested questions and streams answers with controls to stop or retry.
+
 ## Run the current milestone
 
 With Docker running, run `docker compose up --build` from the repository root. Open http://localhost:5173 for the UI or http://localhost:8000/docs for the API. The SQL in `server/schema/init.sql` runs when PostgreSQL initializes a fresh volume and seeds one recipient and two family members.
