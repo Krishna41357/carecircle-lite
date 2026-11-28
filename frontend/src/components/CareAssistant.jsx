@@ -31,7 +31,7 @@ export function CareAssistant() {
 
   return (
     <section aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Care assistant</h2>
+      <h2 id="assistant-heading">Ask about today</h2>
       <form className="assistant-form" onSubmit={submit}>
         <label>
           Ask about your care tasks

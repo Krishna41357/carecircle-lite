@@ -8,6 +8,7 @@ export async function askAssistant(question, onDelta, signal) {
     }),
     signal,
   });
+  if (response.status === 503) throw new Error('Set GROQ_API_KEY to enable the assistant.');
   if (!response.ok || !response.body) throw new Error('Could not start the assistant.');
 
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -22,6 +23,7 @@ export async function askAssistant(question, onDelta, signal) {
       for (const frame of frames) {
         const [event, data] = frame.split('\n');
         if (event === 'event: done') return;
+        if (event === 'event: error') throw new Error(JSON.parse(data.slice(6)));
         if (event === 'event: delta' && data?.startsWith('data: ')) {
           onDelta(JSON.parse(data.slice(6)));
         }

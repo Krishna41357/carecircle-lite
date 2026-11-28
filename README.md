@@ -14,13 +14,15 @@ The Today screen uses the browser's time zone. A pending task becomes overdue on
 
 - `server/app/`: Task creation, listing, editing, completion, and the Today endpoint.
 - `frontend/src/`: Mobile-first Today screen with large text, grouped tasks, an add/edit form, and one-tap completion with attribution.
-- `server/app/`: The Care assistant answers questions about overdue, due-today, and completed tasks. `POST /assistant/stream` streams template responses as server-sent events. Try “What is overdue?” or “What did we complete today?”
+- `server/app/`: Ask about today answers questions about overdue, due-today, and completed tasks. `POST /assistant/stream` streams Groq responses as server-sent events. Try “What is overdue?” or “Who completed the morning task?”
 - `server/tests/`: Tests cover grouping, the overdue boundary, and completion attribution. With the backend dependencies and pytest installed, run `python -m pytest` from `server`.
 - `compose.yaml`: Start PostgreSQL, the API, and the UI with `docker compose up`.
 
 Keep the backend routes, data models, and task logic in separate modules. Keep the frontend to a small Today screen and components for the task form, task groups, and assistant. Document how your app defines a day and how it handles previously overdue tasks.
 
-The assistant saves the question, the grouped task snapshot, the answer, and response preparation time in milliseconds in PostgreSQL before sending the first event. The API creates the assistant log table on startup, including for existing database volumes. It uses local templates and requires no model API key.
+To enable the assistant, set `GROQ_API_KEY` in the root `.env` file before running Compose. This file is ignored by Git. Set `GROQ_MODEL` to override the default `openai/gpt-oss-20b`.
+
+FastAPI sends the question and relevant task snapshot, including available completion names and local times, to Groq. Use demo data for the assignment walkthrough. After a successful model stream, the API saves the question, the snapshot sent to Groq, the full answer, and elapsed time through model completion in milliseconds. The API creates the log table on startup, including for existing database volumes.
 
 ## Submission checklist
 
