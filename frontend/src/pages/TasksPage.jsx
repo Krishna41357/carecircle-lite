@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createTask, listToday, completeTask, updateTask } from '../api/tasks';
 import { TaskForm } from '../components/TaskForm';
 import { TaskGroup } from '../components/TaskGroup';
+import { CareAssistant } from '../components/CareAssistant';
 import './tasks.css';
 
 const members = { 1: 'Ravi', 2: 'Meera' };
@@ -52,6 +53,7 @@ export function TasksPage() {
         <TaskGroup key={key} title={title} tasks={groups[key]} members={members} busy={busy}
           onEdit={setEditing} onComplete={id => save(() => completeTask(id, member))} />
       ))}
+      <CareAssistant />
     </main>
   );
 }

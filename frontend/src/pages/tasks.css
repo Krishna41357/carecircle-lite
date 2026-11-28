@@ -18,3 +18,5 @@ ul { list-style: none; padding: 0; }
 li { border-top: 1px solid #cad7d0; padding-block: .75rem; }
 li p { margin-block: .25rem; }
 .task-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.assistant-form { padding: 0; }
+.assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; }

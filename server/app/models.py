@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey
+from sqlalchemy import JSON, DateTime, ForeignKey, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -32,3 +32,13 @@ class CareTask(Base):
     status: Mapped[str]
     completed_by: Mapped[int | None] = mapped_column(ForeignKey("family_members.id"))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AssistantInteraction(Base):
+    __tablename__ = "assistant_interactions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    question: Mapped[str] = mapped_column(Text)
+    context: Mapped[dict] = mapped_column(JSON)
+    answer: Mapped[str] = mapped_column(Text)
+    latency_ms: Mapped[int]
