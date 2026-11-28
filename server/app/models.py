@@ -1,9 +1,11 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from .services.database import Base
+
+class Base(DeclarativeBase):
+    pass
 
 
 class CareRecipient(Base):

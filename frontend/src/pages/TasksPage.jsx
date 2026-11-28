@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { createTask, listTasks, completeTask } from '../api/tasks';
+import { createTask, listToday, completeTask, updateTask } from '../api/tasks';
 import { TaskForm } from '../components/TaskForm';
+import { TaskGroup } from '../components/TaskGroup';
+import './tasks.css';
 
 const members = { 1: 'Ravi', 2: 'Meera' };
 
 export function TasksPage() {
-  const [tasks, setTasks] = useState([]);
+  const [groups, setGroups] = useState(null);
+  const [editing, setEditing] = useState(null);
   const [member, setMember] = useState(1);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(true);
 
   useEffect(() => {
-    listTasks().then(setTasks).catch(err => setError(err.message)).finally(() => setBusy(false));
+    listToday().then(setGroups).catch(err => setError(err.message)).finally(() => setBusy(false));
   }, []);
 
   async function save(action) {
@@ -19,7 +22,7 @@ export function TasksPage() {
     setBusy(true);
     try {
       await action();
-      setTasks(await listTasks());
+      setGroups(await listToday());
       return true;
     } catch (err) {
       setError(err.message);
@@ -31,25 +34,24 @@ export function TasksPage() {
 
   return (
     <main>
-      <h1>CareCircle Lite</h1>
-      <TaskForm onCreate={data => save(() => createTask(data))} busy={busy} />
+      <h1>CareCircle Lite · Today</h1>
+      <TaskForm key={editing?.id ?? 'new'} task={editing} busy={busy} onCancel={() => setEditing(null)}
+        onSave={async data => {
+          if (!editing) return save(() => createTask({ ...data, recipient_id: 1 }));
+          const saved = await save(() => updateTask(editing.id, data));
+          if (saved) setEditing(null);
+          return saved;
+        }}
+      />
       <p><label>Completing tasks as <select value={member} onChange={e => setMember(Number(e.target.value))}>
         {Object.entries(members).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select></label></p>
       {busy && <p role="status">Working…</p>}
       {error && <p role="alert">{error}</p>}
-      <h2>All tasks</h2>
-      {!busy && !error && tasks.length === 0 && <p>No tasks yet.</p>}
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id}>
-            {task.title} · Due {new Date(task.due_at).toLocaleString()}
-            {task.status === 'done'
-              ? <p>Done by {members[task.completed_by]} at {new Date(task.completed_at).toLocaleString()}</p>
-              : <button disabled={busy} onClick={() => save(() => completeTask(task.id, member))}>Mark done</button>}
-          </li>
-        ))}
-      </ul>
+      {groups && Object.entries({ overdue: 'Overdue', today: 'Due today', completed: 'Completed today' }).map(([key, title]) => (
+        <TaskGroup key={key} title={title} tasks={groups[key]} members={members} busy={busy}
+          onEdit={setEditing} onComplete={id => save(() => completeTask(id, member))} />
+      ))}
     </main>
   );
 }
