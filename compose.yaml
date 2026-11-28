@@ -17,6 +17,8 @@ services:
     build: ./server
     environment:
       DATABASE_URL: postgresql+psycopg2://carecircle:local-dev@db:5432/carecircle
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
     depends_on:
       db:
         condition: service_healthy
